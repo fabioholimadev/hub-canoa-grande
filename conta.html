@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha startup — Hub Canoa Grande</title>
+<meta name="description" content="Área da startup: edite o título, a descrição e a foto do seu projeto no Hub.">
+<meta name="theme-color" content="#0b3f37">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>try{var t=localStorage.getItem("hub-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Hub Canoa Grande — início"><img src="assets/logo.png" alt="Canoa Grande — hub de inovação" width="104" height="46"></a>
+    <nav class="main" id="nav" aria-label="Principal">
+      <a href="index.html">Início</a>
+      <a href="o-porto.html">O porto</a>
+      <a href="rotas.html">Rotas</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="como-embarcar.html">Como embarcar</a>
+      <a href="contato.html">Contato</a>
+      <a class="nav-cta" data-form href="como-embarcar.html#formulario">Quero embarcar →</a>
+    </nav>
+    <div class="tools">
+      <a class="btn sm" data-form href="como-embarcar.html#formulario">Quero embarcar <span class="arr" aria-hidden="true">→</span></a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">◐</button>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+<div class="page-hero">
+  <div class="wrap">
+    <ol class="crumbs" aria-label="Você está em"><li><a href="index.html">Início</a></li><li aria-current="page">Minha startup</li></ol>
+    <span class="eyebrow">Área da startup</span>
+    <h1>Minha startup</h1>
+    <p>Entre com sua conta e o convite da governança para mostrar seu projeto no site do Hub.</p>
+  </div>
+</div>
+<section><div class="wrap"><div class="acct">
+      <div id="viewOff" class="card" hidden><h3>Contas indisponíveis no momento</h3><p>O cadastro ainda não está configurado neste site.</p></div>
+      <div id="viewAuth"><form id="authForm" class="card hub-form">
+        <div class="field"><label for="a-email">E-mail</label><input id="a-email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="a-senha">Senha</label><input id="a-senha" type="password" autocomplete="current-password" minlength="8" required></div>
+        <div class="actions"><button class="btn" type="submit" value="signin">Entrar</button><button class="btn alt" type="submit" value="signup" formnovalidate>Criar conta</button></div>
+        <p class="form-status" id="authMsg" role="status"></p>
+      </form></div>
+      <div id="viewInvite" hidden><form id="inviteForm" class="card hub-form">
+        <p>Conta: <b id="who"></b> · <button class="link" type="button" id="logout">Sair</button></p>
+        <div class="field"><label for="i-token">Token de convite</label><input id="i-token" required autocomplete="off"><p class="hint">Recebido da governança do Hub. Vale uma vez e expira.</p></div>
+        <button class="btn" type="submit">Usar convite</button><p class="form-status" id="inviteMsg" role="status"></p>
+      </form></div>
+      <div id="viewMember" hidden><div class="card"><h3>Conta ativa</h3><p>Sua conta está ativa. <a id="govLink" href="admin.html" hidden>Abrir painel da governança</a></p></div></div>
+      <div id="viewProject" hidden><form id="projForm" class="card hub-form">
+        <p class="form-status" id="p-status"></p>
+        <img id="p-foto-atual" class="proj-img" alt="Foto atual do projeto" hidden>
+        <div class="field"><label for="p-titulo">Título</label><input id="p-titulo" maxlength="120" required></div>
+        <div class="field"><label for="p-desc">Descrição</label><textarea id="p-desc" maxlength="2000" rows="6"></textarea></div>
+        <div class="field"><label for="p-foto">Foto (JPG, PNG ou WEBP, até 2 MB)</label><input id="p-foto" type="file" accept="image/jpeg,image/png,image/webp"></div>
+        <button class="btn" type="submit">Salvar</button><p class="form-status" id="projMsg" role="status"></p>
+      </form></div>
+</div></div></section>
+<script src="assets/conta.js" defer></script>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="logo" src="assets/logo.png" alt="Canoa Grande — hub de inovação" width="117" height="52">
+        <p>O porto de inovação de Igarassu. Quem conhece a maré, sabe a hora de zarpar.</p>
+      </div>
+      <div>
+        <h4>Navegue</h4>
+        <ul><li><a href="index.html">Início</a></li><li><a href="o-porto.html">O porto</a></li><li><a href="rotas.html">Rotas</a></li><li><a href="projetos.html">Projetos</a></li><li><a href="como-embarcar.html">Como embarcar</a></li><li><a href="contato.html">Contato</a></li></ul>
+      </div>
+      <div>
+        <h4>Rotas</h4>
+        <ul><li><a href="rotas/ambientes-de-inovacao.html">Ambientes de Inovação</a></li><li><a href="rotas/programas-e-acoes.html">Programas e Ações</a></li><li><a href="rotas/ictis.html">ICTIs</a></li><li><a href="rotas/politicas-publicas.html">Políticas Públicas</a></li><li><a href="rotas/capital.html">Capital</a></li><li><a href="rotas/governanca.html">Governança</a></li></ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul><li><a href="mailto:hubcanoagrandeigarassu@gmail.com">hubcanoagrandeigarassu@<wbr>gmail.com</a></li><li>Igarassu — PE, Brasil</li><li><a data-form href="como-embarcar.html#formulario">Formulário de embarque</a></li><li><a href="conta.html">Área da startup</a></li></ul>
+      </div>
+    </div>
+    <div class="base"><span>© 2026 Hub Canoa Grande. Todos os direitos reservados.</span><a href="#conteudo">Voltar ao topo ↑</a></div>
+  </div>
+</footer>
+<script src="assets/main.js"></script>
+<script src="assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous"></script>
+<script src="assets/hub-db.js"></script>
+</body>
+</html>

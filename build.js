@@ -154,7 +154,11 @@ const NAV = [
 function formBtn(b, label="Quero embarcar", cls="btn"){
   return `<a class="${cls}" data-form href="${b}como-embarcar.html#formulario">${label} <span class="arr" aria-hidden="true">→</span></a>`;
 }
-function layout({ b="", file, title, desc, body, form=false }){
+// Supabase direto do navegador: versão fixada + SRI. Sem config válida, hub-db.js não faz nada.
+const DB_SCRIPTS = (b) => `<script src="${b}assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous"></script>
+<script src="${b}assets/hub-db.js"></script>`;
+function layout({ b="", file, title, desc, body, form=false, db=false }){
   const current = file.startsWith("rotas/") ? "rotas.html" : file;
   const nav = NAV.map(([h,l]) => `<a href="${b}${h}"${h===current?' aria-current="page"':''}>${l}</a>`).join("\n      ");
   return `<!DOCTYPE html>
@@ -214,13 +218,13 @@ ${body}
       </div>
       <div>
         <h4>Contato</h4>
-        <ul><li><a href="mailto:${EMAIL}">${EMAIL.replace("@","@<wbr>")}</a></li><li>Igarassu — PE, Brasil</li><li><a data-form href="${b}como-embarcar.html#formulario">Formulário de embarque</a></li></ul>
+        <ul><li><a href="mailto:${EMAIL}">${EMAIL.replace("@","@<wbr>")}</a></li><li>Igarassu — PE, Brasil</li><li><a data-form href="${b}como-embarcar.html#formulario">Formulário de embarque</a></li><li><a href="${b}conta.html">Área da startup</a></li></ul>
       </div>
     </div>
     <div class="base"><span>© 2026 Hub Canoa Grande. Todos os direitos reservados.</span><a href="#conteudo">Voltar ao topo ↑</a></div>
   </div>
 </footer>
-<script src="${b}assets/main.js"></script>${form?`\n<script src="${b}assets/form.js"></script>`:""}
+<script src="${b}assets/main.js"></script>${form?`\n<script src="${b}assets/form.js"></script>`:""}${db?`\n${DB_SCRIPTS(b)}`:""}
 </body>
 </html>
 `;
@@ -506,7 +510,7 @@ const projCard = (p) => `<article class="card proj" data-cat="${p.cat}">
         <p>${p.desc}</p>
         <a class="link proj-src" href="${p.fonte}" target="_blank" rel="noopener">Ver notícia <span class="arr" aria-hidden="true">↗</span><span class="skip"> sobre ${p.nome} (abre em nova aba)</span></a>
       </article>`;
-pages.push({ file:"projetos.html", title:"Projetos — Hub Canoa Grande",
+pages.push({ file:"projetos.html", db:true, title:"Projetos — Hub Canoa Grande",
   desc:"Startups, programas de formação, projetos no município e eventos do ecossistema de inovação de Igarassu.",
   body:(b)=>`${pageHero(b,[["","Projetos"]],"Projetos","O que já está navegando em Igarassu","Startups, programas de formação, projetos no município e travessias por outros ecossistemas: a frota que o Hub Canoa Grande ajuda a colocar no mar.")}
 
@@ -539,6 +543,11 @@ pages.push({ file:"projetos.html", title:"Projetos — Hub Canoa Grande",
       ${c.id==="startups"?`<a class="card proj proj-cta" data-cat="startups" href="${b}como-embarcar.html#formulario"><span class="proj-type">E mais ${23-PROJETOS.filter(p=>p.cat==="startups").length} no portfólio do CTEN</span><h3>Sua startup é de Igarassu?</h3><p>Queremos conhecer e mostrar quem está inovando na cidade.</p><span class="link">Embarque no Hub <span class="arr" aria-hidden="true">→</span></span></a>`:""}
       </div>
     </div>`).join("\n\n    ")}
+
+    <div class="proj-group" id="db-projetos" hidden>
+      <div class="group-head"><span class="eyebrow">Da comunidade</span><h2>Startups cadastradas no Hub</h2><p>Projetos enviados pelas próprias startups e aprovados pela governança.</p></div>
+      <div class="grid-3"></div>
+    </div>
 
     <p class="note">As informações desta página vêm de notícias públicas da Prefeitura de Igarassu e de veículos de imprensa. Tem um projeto que deveria estar aqui? <a href="${b}contato.html">Fale com a gente</a>.</p>
   </div>
@@ -680,10 +689,63 @@ pages.push({ file:"contato.html", title:"Contato — Hub Canoa Grande",
 
 ${ctaBand(b)}`});
 
+// CONTA (startup) e ADMIN (governança): páginas sem índice, dependem do Supabase
+const offMsg = `<div id="viewOff" class="card" hidden><h3>Contas indisponíveis no momento</h3><p>O cadastro ainda não está configurado neste site.</p></div>`;
+const authForm = (extra) => `<form id="authForm" class="card hub-form" hidden>
+        <div class="field"><label for="a-email">E-mail</label><input id="a-email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="a-senha">Senha</label><input id="a-senha" type="password" autocomplete="current-password" minlength="8" required></div>
+        <div class="actions"><button class="btn" type="submit" value="signin">Entrar</button>${extra}</div>
+        <p class="form-status" id="authMsg" role="status"></p>
+      </form>`;
+pages.push({ file:"conta.html", db:true, title:"Minha startup — Hub Canoa Grande",
+  desc:"Área da startup: edite o título, a descrição e a foto do seu projeto no Hub.",
+  body:(b)=>`${pageHero(b,[["","Minha startup"]],"Área da startup","Minha startup","Entre com sua conta e o convite da governança para mostrar seu projeto no site do Hub.")}
+<section><div class="wrap"><div class="acct">
+      ${offMsg}
+      <div id="viewAuth">${authForm('<button class="btn alt" type="submit" value="signup" formnovalidate>Criar conta</button>').replace(' hidden','')}</div>
+      <div id="viewInvite" hidden><form id="inviteForm" class="card hub-form">
+        <p>Conta: <b id="who"></b> · <button class="link" type="button" id="logout">Sair</button></p>
+        <div class="field"><label for="i-token">Token de convite</label><input id="i-token" required autocomplete="off"><p class="hint">Recebido da governança do Hub. Vale uma vez e expira.</p></div>
+        <button class="btn" type="submit">Usar convite</button><p class="form-status" id="inviteMsg" role="status"></p>
+      </form></div>
+      <div id="viewMember" hidden><div class="card"><h3>Conta ativa</h3><p>Sua conta está ativa. <a id="govLink" href="${b}admin.html" hidden>Abrir painel da governança</a></p></div></div>
+      <div id="viewProject" hidden><form id="projForm" class="card hub-form">
+        <p class="form-status" id="p-status"></p>
+        <img id="p-foto-atual" class="proj-img" alt="Foto atual do projeto" hidden>
+        <div class="field"><label for="p-titulo">Título</label><input id="p-titulo" maxlength="120" required></div>
+        <div class="field"><label for="p-desc">Descrição</label><textarea id="p-desc" maxlength="2000" rows="6"></textarea></div>
+        <div class="field"><label for="p-foto">Foto (JPG, PNG ou WEBP, até 2 MB)</label><input id="p-foto" type="file" accept="image/jpeg,image/png,image/webp"></div>
+        <button class="btn" type="submit">Salvar</button><p class="form-status" id="projMsg" role="status"></p>
+      </form></div>
+</div></div></section>
+<script src="${b}assets/conta.js" defer></script>`});
+
+pages.push({ file:"admin.html", db:true, title:"Painel da governança — Hub Canoa Grande",
+  desc:"Painel da governança do Hub Canoa Grande.",
+  body:(b)=>`${pageHero(b,[["","Governança"]],"Governança","Painel da governança","Convites, aprovação e edição dos projetos exibidos no site.")}
+<section><div class="wrap"><div class="acct">
+      ${offMsg}
+      <div id="viewAuth" hidden>${authForm('').replace(' hidden','')}</div>
+      <div id="viewDenied" class="card" hidden><h3>Acesso restrito</h3><p>Esta conta não é da governança. <button class="link logout" type="button">Sair</button></p></div>
+      <div id="viewAdmin" hidden>
+        <form id="inviteForm" class="card hub-form">
+          <h2>Novo convite</h2>
+          <div class="row"><div class="field"><label for="i-role">Papel</label><select id="i-role"><option value="startup">Startup</option><option value="membro">Membro</option></select></div>
+          <div class="field"><label for="i-dias">Validade (dias, máx. 30)</label><input id="i-dias" type="number" min="1" max="30" value="7"></div></div>
+          <button class="btn" type="submit">Gerar token</button>
+          <p id="inviteOut" role="status" style="word-break:break-all"></p>
+        </form>
+        <h2 style="margin-top:var(--s7)">Projetos</h2>
+        <div id="projList" class="acct-list"></div>
+        <p><button class="link logout" type="button">Sair</button></p>
+      </div>
+</div></div></section>
+<script src="${b}assets/admin.js" defer></script>`});
+
 /* ---------- gravação ---------- */
 for(const p of pages){
   const b = p.b || "";
-  const html = layout({ b, file:p.file, title:p.title, desc:p.desc, body:p.body(b), form:!!p.form });
+  const html = layout({ b, file:p.file, title:p.title, desc:p.desc, body:p.body(b), form:!!p.form, db:!!p.db });
   const dest = path.join(OUT, p.file);
   fs.mkdirSync(path.dirname(dest), { recursive:true });
   fs.writeFileSync(dest, html);

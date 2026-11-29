@@ -331,3 +331,10 @@ footer .base{margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid #1f
 .note a{color:var(--mare);font-weight:600}
 .page-hero:has(+ .goals){padding-bottom:150px}
 @media(max-width:760px){.filters{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(var(--s5) * -1);margin-right:calc(var(--s5) * -1);padding-left:var(--s5);padding-right:var(--s5);scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.chip{flex:none}}
+
+/* ============ 12. CONTAS (conta.html, admin.html) ============ */
+.proj-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-sm);background:var(--surface-2)}
+.acct{display:grid;gap:var(--s5);max-width:720px}
+.acct[hidden],.acct [hidden]{display:none}
+.acct .actions{display:flex;gap:var(--s3);flex-wrap:wrap}
+.acct-list{display:grid;gap:var(--s5)}
