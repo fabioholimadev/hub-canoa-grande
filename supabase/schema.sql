@@ -93,6 +93,9 @@ end $$;
 
 revoke all on function public.create_invite(text,text,int) from public, anon;
 revoke all on function public.redeem_invite(text) from public, anon;
+revoke all on function public.is_governance() from public, anon;
+revoke all on function public.handle_new_user() from public, anon, authenticated;
+revoke all on function public.projects_guard() from public, anon, authenticated;
 grant execute on function public.create_invite(text,text,int) to authenticated;
 grant execute on function public.redeem_invite(text) to authenticated;
 grant execute on function public.is_governance() to authenticated;

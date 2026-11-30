@@ -61,3 +61,6 @@ npx http-server -p 5500
 
 O arquivo `render.yaml` configura o site no [Render](https://render.com) como site estático:
 no painel, **New > Blueprint** e escolha este repositório.
+
+## Primeiro usuário da governança
+O schema já foi aplicado no projeto `hub-canoa-grande`. Para criar a primeira conta de governança: cadastre-se em `conta.html` e, no SQL Editor do Supabase, rode `update public.profiles set role='governanca' where id = (select id from auth.users where email='SEU_EMAIL');`. Depois use `admin.html` para gerar convites.
