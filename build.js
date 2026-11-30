@@ -149,14 +149,14 @@ const PROJETOS = [
 
 /* ---------- peças compartilhadas ---------- */
 const NAV = [
-  ["index.html","Início"],["o-porto.html","O porto"],["rotas.html","Rotas"],["projetos.html","Projetos"],["como-embarcar.html","Como embarcar"],["contato.html","Contato"],
+  ["index.html","Início"],["o-porto.html","O porto"],["rotas.html","Rotas"],["projetos.html","Projetos"],["como-embarcar.html","Como embarcar"],["contato.html","Contato"],["conta.html","Entrar"],
 ];
 function formBtn(b, label="Quero embarcar", cls="btn"){
   return `<a class="${cls}" data-form href="${b}como-embarcar.html#formulario">${label} <span class="arr" aria-hidden="true">→</span></a>`;
 }
-// Supabase direto do navegador: versão fixada + SRI. Sem config válida, hub-db.js não faz nada.
+// Supabase direto do navegador: biblioteca local (assets/vendor), versão fixada. Sem config válida, hub-db.js não faz nada.
 const DB_SCRIPTS = (b) => `<script src="${b}assets/config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous"></script>
+<script src="${b}assets/vendor/supabase-2.45.4.js"></script>
 <script src="${b}assets/hub-db.js"></script>`;
 function layout({ b="", file, title, desc, body, form=false, db=false }){
   const current = file.startsWith("rotas/") ? "rotas.html" : file;
