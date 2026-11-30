@@ -7,9 +7,9 @@
 /* ============ 1. TOKENS ============ */
 :root{
   /* cor */
-  --bg:#f3f8f5; --surface:#ffffff; --surface-2:#e6f1ec; --ink:#0f2a24; --muted:#4b6359; --line:#cfdfd7;
-  --mare:#0f6b5c; --mare-deep:#0b3f37; --mare-soft:#d5ebe3; --sol:#f2b134; --on-sol:#2a1d00; --on-mare:#ffffff; --err:#b3261e;
-  --on-deep:#f2fbf7; --on-deep-muted:#cfe7de; --deep-line:#2f6d62;
+  --bg:#f1f9f8; --surface:#ffffff; --surface-2:#e0f1ef; --ink:#0a2423; --muted:#46605e; --line:#c9e0de;
+  --mare:#007f7a; --mare-deep:#05302f; --mare-soft:#d3f0ee; --sol:#35d3c8; --on-sol:#042a28; --on-mare:#ffffff; --err:#b3261e;
+  --on-deep:#effafa; --on-deep-muted:#c6e6e4; --deep-line:#1d6b67;
   /* tipografia */
   --font-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-display:Rockwell,"Roboto Slab","Zilla Slab",Georgia,serif;
@@ -17,19 +17,19 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
   /* forma */
   --r-sm:10px; --r:16px; --r-pill:999px;
-  --shadow:0 1px 2px rgba(11,63,55,.06),0 8px 24px -12px rgba(11,63,55,.18);
+  --shadow:0 1px 2px rgba(5,48,47,.06),0 8px 24px -12px rgba(5,48,47,.18);
   --header-h:68px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0b1a17; --surface:#12261f; --surface-2:#0f211b; --ink:#e6f2ec; --muted:#9db7ab; --line:#25423a;
-    --mare:#3fbfa6; --mare-deep:#081512; --mare-soft:#163a32; --on-mare:#08201b; --err:#ff8a80;
+    --bg:#061615; --surface:#0d2523; --surface-2:#0a1f1d; --ink:#e4f3f2; --muted:#9bbab7; --line:#1e4140;
+    --mare:#00b0a8; --mare-deep:#040f0f; --mare-soft:#0f3331; --on-mare:#03201f; --err:#ff8a80;
     --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0b1a17; --surface:#12261f; --surface-2:#0f211b; --ink:#e6f2ec; --muted:#9db7ab; --line:#25423a;
-  --mare:#3fbfa6; --mare-deep:#081512; --mare-soft:#163a32; --on-mare:#08201b; --err:#ff8a80;
+  --bg:#061615; --surface:#0d2523; --surface-2:#0a1f1d; --ink:#e4f3f2; --muted:#9bbab7; --line:#1e4140;
+  --mare:#00b0a8; --mare-deep:#040f0f; --mare-soft:#0f3331; --on-mare:#03201f; --err:#ff8a80;
   --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;
 }
 
@@ -60,7 +60,7 @@ section{padding:var(--s9) 0}
 
 /* ============ 3. COMPONENTES ============ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);background:var(--sol);color:var(--on-sol);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:var(--r-pill);border:0;cursor:pointer;font-size:1rem;font-family:inherit;min-height:48px;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(242,177,52,.7)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(53,211,200,.7)}
 .btn.alt{background:transparent;color:inherit;border:2px solid currentColor}
 .btn.alt:hover{box-shadow:none;background:rgba(127,127,127,.08)}
 .btn.sm{padding:10px 18px;min-height:42px;font-size:.92rem}
@@ -112,7 +112,7 @@ nav.main .nav-cta{display:none}
 .hero .btn.alt{color:var(--on-deep)}
 .hero h1 em{font-style:normal;color:var(--sol)}
 .scene{position:relative;width:100%;max-width:360px;aspect-ratio:1;justify-self:center}
-.scene .sun{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd06a,var(--sol) 60%);box-shadow:0 0 0 18px rgba(242,177,52,.12),0 0 0 40px rgba(242,177,52,.06)}
+.scene .sun{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#b8f5f0,var(--sol) 60%);box-shadow:0 0 0 18px rgba(53,211,200,.12),0 0 0 40px rgba(53,211,200,.06)}
 .scene svg{position:absolute;left:-18%;bottom:0;width:136%;height:auto}
 .canoe{transform-origin:50% 80%}
 .tide{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:130px;z-index:1}
@@ -331,3 +331,10 @@ footer .base{margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid #1f
 .note a{color:var(--mare);font-weight:600}
 .page-hero:has(+ .goals){padding-bottom:150px}
 @media(max-width:760px){.filters{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(var(--s5) * -1);margin-right:calc(var(--s5) * -1);padding-left:var(--s5);padding-right:var(--s5);scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.chip{flex:none}}
+
+/* ============ 12. CONTAS (conta.html, admin.html) ============ */
+.proj-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-sm);background:var(--surface-2)}
+.acct{display:grid;gap:var(--s5);max-width:720px}
+.acct[hidden],.acct [hidden]{display:none}
+.acct .actions{display:flex;gap:var(--s3);flex-wrap:wrap}
+.acct-list{display:grid;gap:var(--s5)}
